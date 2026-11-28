@@ -2,7 +2,7 @@
 A Next.js 14 app: the PROOF 15-answer screen, the result page with the BACK / Context Keystones offer, Keystones checkout gating (Stripe webhook, intake, pack generation, emails), and reports.
 
 ## Where it runs
-- VPS path: /root/flow-visualizer-telemetry. Docker compose service `proof-app`, container port 3000, basePath /proof/screen (public: https://transformby10x.ai/proof/screen/).
+- VPS path: /root/flow-visualizer-telemetry. Docker compose service `proof-app`, container port 3000, basePath /proof/screen (public: https://transformby10x.com/proof/screen/).
 - Env file per docker-compose.yml `env_file` (not in git). Runtime data in DATA_DIR (not in git).
 
 ## Deploy

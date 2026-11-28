@@ -19,7 +19,7 @@
 | **Dev Project ID** | ✅ Verified | `project-4815ed48-b090-4e68-878` | Candidate project provided | Check if projects exist; create if missing |
 | **Prod Project ID** | ⏳ Waiting | `TBD` | Owner decision required | Provide prod project ID or confirm creation request |
 | **Operating Region** | ✅ Verified | `us-east4` | Specified | Verify Cloud Run, Firestore, and artifact regions |
-| **Target Domain** | ✅ Verified | `https://transformby10x.ai/tbtx/bbai/fbp` | Provided | Confirm DNS routing and SSL certificate status |
+| **Target Domain** | ✅ Verified | `https://transformby10x.com/tbtx/bbai/fbp` | Provided | Confirm DNS routing and SSL certificate status |
 | **Vercel Team/Project** | ⏳ Waiting | Not provided | Owner has access | Provide team slug and project name, or confirm Vercel not needed |
 
 ---
