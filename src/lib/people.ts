@@ -56,7 +56,7 @@ function sourceOf(lead: LeadLine): string {
 /** Messaging per segment. Problem and outcome first, short, present tense. */
 export const MESSAGES: Record<Segment, { retarget: string; referral: string }> = {
   buyer: {
-    retarget: 'Next month starts where this one ended. Retake PROOF and see what moved.',
+    retarget: 'Next month starts where this one ended. Run PROOF again and see what moved.',
     referral: 'Know a team losing hours to the same handoffs? Send them PROOF: transformby10x.com/proof',
   },
   'b2b-lead': {
