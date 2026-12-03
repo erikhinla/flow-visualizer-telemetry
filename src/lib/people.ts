@@ -9,7 +9,7 @@ export const PRODUCT_LABELS: Record<string, string> = {
   toolkit: 'Toolkit',
   refresh: 'Monthly refresh',
   'refresh-cycle': 'Monthly refresh',
-  keystones: 'Keystones',
+  keystones: 'BACK',
 };
 
 export type Segment = 'buyer' | 'fog-carrying' | 'fog-clear' | 'b2b-lead';

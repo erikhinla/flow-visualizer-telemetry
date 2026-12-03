@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { timingSafeEqual } from 'node:crypto';
 import { loadReport, type Segment } from '../../lib/people';
+import { keyMatches } from '../../lib/people-key';
 
 /** Reads the lead files on every request so new signups show at once. */
 export const dynamic = 'force-dynamic';
@@ -18,18 +17,31 @@ const SEGMENT_LABEL: Record<Segment, string> = {
   'fog-clear': 'Fog Scan: clear enough',
 };
 
-function keyMatches(given: string | undefined): boolean {
-  const expected = process.env.DASHBOARD_KEY;
-  if (!expected || !given) return false;
-  const a = Buffer.from(given);
-  const b = Buffer.from(expected);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
-
 const day = (iso: string) => iso.slice(0, 10);
 
-export default async function PeoplePage({ searchParams }: { searchParams: { key?: string } }) {
-  if (!keyMatches(searchParams.key)) notFound();
+const SENT_NOTE: Record<string, string> = {
+  sent: 'Sent. Check your inbox for the link.',
+  recent: 'A link went out in the last 10 minutes. Check your inbox.',
+  'no-key': 'The server has no key yet, so no link can be sent.',
+  failed: 'The email did not send. Try again in a minute.',
+};
+
+const BASE = process.env.NEXT_PUBLIC_PROOF_BASE_PATH ?? '';
+
+export default async function PeoplePage({ searchParams }: { searchParams: { key?: string; sent?: string } }) {
+  if (!keyMatches(searchParams.key)) {
+    return (
+      <main className="people">
+        <style>{CSS}</style>
+        <h1>People</h1>
+        <p className="lede">Private page. The link goes to Erik's inbox only.</p>
+        <form method="post" action={`${BASE}/api/people/link`}>
+          <button type="submit" className="send">Email me the link</button>
+        </form>
+        {searchParams.sent && <p className="lede">{SENT_NOTE[searchParams.sent] ?? ''}</p>}
+      </main>
+    );
+  }
   const report = await loadReport();
   const { totals } = report;
   const segments = (Object.keys(SEGMENT_LABEL) as Segment[]).map((s) => ({
@@ -133,6 +145,7 @@ export default async function PeoplePage({ searchParams }: { searchParams: { key
 
 const CSS = `
 .people{max-width:1200px;margin:0 auto;padding:48px 16px 80px;font-family:var(--font-sans),system-ui,sans-serif}
+  .people .send { font: inherit; padding: 12px 20px; border: 0; border-radius: 8px; background: #111; color: #fff; cursor: pointer; }
 .people h1{font-family:var(--font-display),sans-serif;font-size:clamp(40px,6vw,72px);margin:0 0 8px}
 .people h2{font-size:20px;margin:40px 0 12px}
 .people .lede{max-width:60ch;opacity:.8;margin:0 0 28px}

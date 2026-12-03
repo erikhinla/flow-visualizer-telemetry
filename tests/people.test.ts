@@ -37,3 +37,15 @@ describe('people report', () => {
     assert.deepEqual(r.sources.find((s) => s.source === 'linkedin'), { source: 'linkedin', people: 1, buyers: 1 });
   });
 });
+
+import { dashboardKey, keyMatches } from '../src/lib/people-key';
+
+it('people key: env key wins, else derived from the webhook secret, else none', () => {
+  assert.equal(dashboardKey({ DASHBOARD_KEY: 'abc' }), 'abc');
+  const derived = dashboardKey({ STRIPE_WEBHOOK_SECRET: 'whsec_x' });
+  assert.equal(derived?.length, 32);
+  assert.equal(dashboardKey({}), null);
+  assert.ok(keyMatches(derived!, { STRIPE_WEBHOOK_SECRET: 'whsec_x' }));
+  assert.ok(!keyMatches('wrong', { STRIPE_WEBHOOK_SECRET: 'whsec_x' }));
+  assert.ok(!keyMatches(undefined, {}));
+});
