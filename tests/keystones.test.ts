@@ -177,3 +177,12 @@ test('a paid checkout emails the buyer the intake link, once', async () => {
   const r2 = await (await webhook(signed(session(bad, { amount_subtotal: 100, customer_details: { email: 'nomail@example.com' } })))).json();
   assert.equal(r2.mailed, false);
 });
+
+test('free pass: accepted while BACK is free, carries the PROOF code, rejects junk', async () => {
+  const id = ks.freePass('p1_a_123412341234123');
+  assert.match(id, ks.FREE_RE);
+  assert.deepEqual(await ks.paidSession(id), { email: null, code: 'p1_a_123412341234123' });
+  assert.deepEqual(await ks.paidSession(ks.freePass('')), { email: null, code: null });
+  assert.equal(await ks.paidSession('ks_free_short'), null);
+  assert.equal(await ks.paidSession(ks.freePass('not-a-code')).then((p) => p?.code ?? null), null);
+});
