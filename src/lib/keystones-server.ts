@@ -3,7 +3,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { DATA_DIR, ERIK, findEntry, sendMail } from './fulfil';
 import { templated } from './mail-templates';
-import { BACK_INTRO_LIMIT, BACK_INTRO_PRICE, BACK_LIST_PRICE } from './keystones-prices';
+import { BACK_FREE, BACK_INTRO_LIMIT, BACK_INTRO_PRICE, BACK_LIST_PRICE } from './keystones-prices';
 
 /** Server-only rules for paid BACK builds. */
 /** Intro: $74 for the first 50 real purchases. After that the checkout switches to the $347 link on its own. */
@@ -31,10 +31,18 @@ const ZIP_DIR = path.join(DATA_DIR, 'keystones');
 const BUILDS = path.join(DATA_DIR, 'keystones-builds.json');
 
 export const SESSION_RE = /^cs_(live|test)_[A-Za-z0-9]{10,200}$/;
+/** Free pass while BACK_FREE: random id, plus the PROOF code when the buyer came from PROOF. */
+export const FREE_RE = /^ks_free_[A-Za-z0-9]{24}(?:\.(p1_[acs]_[1-4]{15}))?$/;
+export function freePass(ref: string): string {
+  const id = `ks_free_${randomBytes(18).toString('base64').replace(/[^A-Za-z0-9]/g, '').padEnd(24, 'x').slice(0, 24)}`;
+  return /^p1_[acs]_[1-4]{15}$/.test(ref) ? `${id}.${ref}` : id;
+}
 export const TOKEN_RE = /^[A-Za-z0-9_-]{32}$/;
 
 /** Paid session check. The entry is only written by the signed Stripe webhook after it saw payment_status paid, this payment link and the list price. */
 export async function paidSession(sessionId: string): Promise<{ email: string | null; code: string | null } | null> {
+  const free = FREE_RE.exec(sessionId);
+  if (free) return BACK_FREE ? { email: null, code: free[1] ?? null } : null;
   if (!SESSION_RE.test(sessionId)) return null;
   const entry = await findEntry(`cs:${sessionId}`);
   if (!entry || entry.kind !== 'keystones' || entry.status !== 'paid') return null;
@@ -162,7 +170,7 @@ export async function purchasesSold(): Promise<number> {
 export async function offerState() {
   const sold = await purchasesSold();
   const intro = sold < INTRO_LIMIT;
-  return { intro, sold, left: Math.max(0, INTRO_LIMIT - sold), limit: INTRO_LIMIT, price: intro ? BACK_INTRO_PRICE : BACK_LIST_PRICE, listPrice: BACK_LIST_PRICE, url: intro ? INTRO_URL : FULL_URL };
+  return { free: BACK_FREE, intro, sold, left: Math.max(0, INTRO_LIMIT - sold), limit: INTRO_LIMIT, price: intro ? BACK_INTRO_PRICE : BACK_LIST_PRICE, listPrice: BACK_LIST_PRICE, url: intro ? INTRO_URL : FULL_URL };
 }
 
 // ---- close the $74 intro link when the cap is hit ----
