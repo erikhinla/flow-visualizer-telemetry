@@ -262,7 +262,7 @@ export function ProofFlow({ startAt = 'intro' }: { startAt?: Stage }) {
         ) : stage === 'intro' ? (
           <section className="px-intro px-door px-door2" aria-labelledby="px-title">
             <div className="px-door-hero">
-              <h1 id="px-title" className="px-door2-head">Is your workflow built for AI speed?</h1>
+              <h1 id="px-title" className="px-door2-head">Check where your workflow stalls.</h1>
               <p className="px-door2-free">Find out free</p>
               <button type="button" className="px-door2-orb" onClick={begin} aria-label={answered > 0 && answered < 15 ? `Continue PROOF, ${answered} of 15 answered` : score ? 'See your result' : 'Start PROOF'}>
                 <img src={`${BASE}/brand/proof-sphere.webp`} alt="" width={600} height={600} />
