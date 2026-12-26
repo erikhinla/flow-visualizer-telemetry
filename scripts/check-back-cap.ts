@@ -8,11 +8,37 @@ async function main() {
   process.env.DATA_DIR = dir;
   process.env.PUBLIC_BASE_URL = 'https://example.test';
   try {
-    const { GET: checkout } = await import('../src/app/api/keystones/checkout/route');
+    const { GET: checkout, HEAD } = await import('../src/app/api/keystones/checkout/route');
     const { GET: offer } = await import('../src/app/api/keystones/offer/route');
     const { paidSession, FREE_RE } = await import('../src/lib/keystones-server');
     const ref = 'p1_a_123412341234123';
-    const request = (cookie = '') => new Request(`https://example.test/api/keystones/checkout?ref=${ref}`, { headers: { cookie } });
+    const browser = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/17.0 Safari/605.1.15';
+    const endpoint = `https://example.test/api/keystones/checkout?ref=${ref}`;
+    const request = (cookie = '') => new Request(endpoint, { headers: { cookie, 'User-Agent': browser } });
+    const checkSkipped = (response: Response) => {
+      assert.equal(response.status, 302);
+      assert.equal(response.body, null);
+      assert.deepEqual(Object.fromEntries(response.headers), {
+        'cache-control': 'no-store',
+        location: 'https://example.test/keystones',
+      });
+    };
+    checkSkipped(HEAD());
+    checkSkipped(await checkout(new Request(request(), { method: 'HEAD' })));
+    checkSkipped(await checkout(new Request(endpoint)));
+    for (const [name, value] of [
+      ['User-Agent', 'Googlebot/2.1'],
+      ['User-Agent', ''],
+      ['Purpose', 'prefetch'],
+      ['Sec-Purpose', 'prefetch;prerender'],
+      ['X-Moz', 'prefetch'],
+      ['Next-Router-Prefetch', ''],
+    ]) {
+      const probe = request();
+      probe.headers.set(name, value);
+      checkSkipped(await checkout(probe));
+    }
+    console.log('HEAD, bot, missing or empty UA, and prefetch requests: 302 /keystones without a pass');
     const isFree = async () => (await (await offer(new Request('https://example.test/api/keystones/offer'))).json()).free;
     const ids = new Set<string>();
     let cookie = '';
