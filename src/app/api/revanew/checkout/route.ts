@@ -59,6 +59,7 @@ export async function POST(req: Request) {
   params.set('metadata[video_url]', videoUrl.slice(0, 500));
   params.set('metadata[transcript]', transcript.slice(0, 180000));
   params.set('metadata[price]', price);
+  params.set('metadata[product]', 'revanew');
   params.set('success_url', `${process.env.ERIKHUSB_URL || 'https://erikhbush.com'}/revanew/thanks?session_id={CHECKOUT_SESSION_ID}`);
   params.set('cancel_url', `${process.env.ERIKHUSB_URL || 'https://erikhbush.com'}/revanew`);
 

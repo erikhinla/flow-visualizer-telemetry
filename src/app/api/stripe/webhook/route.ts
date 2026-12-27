@@ -88,8 +88,8 @@ export async function POST(req: Request) {
       const key = `cs:${obj.id}`;
       if (await findEntry(key)) return NextResponse.json({ ok: true, duplicate: true });
       const email = obj.customer_details?.email || obj.customer_email;
-      if (kind === 'revanew') {
-        const inputUrl = String(obj.metadata?.video_url ?? obj.metadata?.transcript ?? '');
+      if (kind === 'revanew' || obj.metadata?.product === 'revanew') {
+        const inputUrl = String(obj.metadata?.video_url ?? '');
         const transcript = String(obj.metadata?.transcript ?? '');
         const email = obj.customer_details?.email || obj.customer_email;
         if (!email) {
