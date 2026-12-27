@@ -66,12 +66,20 @@ export async function POST(req: Request) {
     await writeFile(path.join(dir, 'intake.json'), JSON.stringify(intake));
     await writeFile(path.join(dir, 'proof.json'), JSON.stringify({ agency_name: intake.agency_name, answers }));
     await run(PYTHON, [GENERATOR, '--intake', path.join(dir, 'intake.json'), '--proof', path.join(dir, 'proof.json'), '--out', out, '--zip'], { timeout: 60_000, maxBuffer: 4 * 1024 * 1024 });
+    const teamSize = Number((intake as any).team_size) || 1;
+    const modeledHourly = 90000 / 2080;
+    const modeledWeekly = 4 * teamSize * modeledHourly;
+    const modeledAnnual = modeledWeekly * 52;
     const benchFile = appendBenchmarkRow(makeBenchmarkRow({
       surface: "back",
       intake,
       answers,
       buildStatus: "generated",
       utm: Object.fromEntries(new URL(req.url).searchParams) as any,
+      result: "AI-Integrated", // modeled placeholder: the generator does not persist a phase; wire the real scoring next
+      hourly: modeledHourly,
+      annual: modeledAnnual,
+      currency: "USD",
     }));
     console.log("[data-01] benchmark row appended:", benchFile);
 
