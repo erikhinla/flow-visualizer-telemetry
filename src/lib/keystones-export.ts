@@ -24,6 +24,16 @@ export type BenchmarkRow = {
   utm: { source: string; medium: string; campaign: string; content: string } | null;
 };
 
+export function profileFromAnswers(answers: Record<string, string>): { raw: number; profile: string } {
+  let raw = 0;
+  for (const v of Object.values(answers)) {
+    const m = /-c(\d+)$/.exec(String(v));
+    if (m) raw += Math.max(0, Math.min(2, Number(m[1]) - 1));
+  }
+  const profile = raw <= 7 ? 'FRAGMENTED' : raw <= 14 ? 'STALLED' : raw <= 22 ? 'SCALING' : 'COMPOUNDING';
+  return { raw, profile };
+}
+
 export function appendBenchmarkRow(row: BenchmarkRow): string {
   fs.mkdirSync(EXPORT_DIR, { recursive: true });
   const day = new Date().toISOString().slice(0, 10);

@@ -10,7 +10,7 @@ import { templated } from '../../../lib/mail-templates';
 import {
   MAX_BODY, MAX_BUILDS, buildsUsed, clientIp, paidSession, rateLimited, releaseBuild, reserveBuild, storeZip, sweepZips,
 } from '../../../lib/keystones-server';
-import { appendBenchmarkRow, makeBenchmarkRow } from '../../../lib/keystones-export';
+import { appendBenchmarkRow, makeBenchmarkRow, profileFromAnswers } from '../../../lib/keystones-export';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -66,6 +66,7 @@ export async function POST(req: Request) {
     await writeFile(path.join(dir, 'intake.json'), JSON.stringify(intake));
     await writeFile(path.join(dir, 'proof.json'), JSON.stringify({ agency_name: intake.agency_name, answers }));
     await run(PYTHON, [GENERATOR, '--intake', path.join(dir, 'intake.json'), '--proof', path.join(dir, 'proof.json'), '--out', out, '--zip'], { timeout: 60_000, maxBuffer: 4 * 1024 * 1024 });
+    const { profile } = profileFromAnswers(answers);
     const teamSize = Number((intake as any).team_size) || 1;
     const modeledHourly = 90000 / 2080;
     const modeledWeekly = 4 * teamSize * modeledHourly;
@@ -76,7 +77,7 @@ export async function POST(req: Request) {
       answers,
       buildStatus: "generated",
       utm: Object.fromEntries(new URL(req.url).searchParams) as any,
-      result: "AI-Integrated", // modeled placeholder: the generator does not persist a phase; wire the real scoring next
+      result: profile,
       hourly: modeledHourly,
       annual: modeledAnnual,
       currency: "USD",
