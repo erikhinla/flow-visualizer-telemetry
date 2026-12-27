@@ -10,6 +10,7 @@ import { templated } from '../../../lib/mail-templates';
 import {
   MAX_BODY, MAX_BUILDS, buildsUsed, clientIp, paidSession, rateLimited, releaseBuild, reserveBuild, storeZip, sweepZips,
 } from '../../../lib/keystones-server';
+import { appendBenchmarkRow, makeBenchmarkRow } from '../../../lib/keystones-export';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -65,6 +66,15 @@ export async function POST(req: Request) {
     await writeFile(path.join(dir, 'intake.json'), JSON.stringify(intake));
     await writeFile(path.join(dir, 'proof.json'), JSON.stringify({ agency_name: intake.agency_name, answers }));
     await run(PYTHON, [GENERATOR, '--intake', path.join(dir, 'intake.json'), '--proof', path.join(dir, 'proof.json'), '--out', out, '--zip'], { timeout: 60_000, maxBuffer: 4 * 1024 * 1024 });
+    const benchFile = appendBenchmarkRow(makeBenchmarkRow({
+      surface: "back",
+      intake,
+      answers,
+      buildStatus: "generated",
+      utm: Object.fromEntries(new URL(req.url).searchParams) as any,
+    }));
+    console.log("[data-01] benchmark row appended:", benchFile);
+
     const zipFile = `${out}.zip`;
     const size = (await stat(zipFile)).size;
     const token = await storeZip(zipFile, `${name}.zip`, sessionId);
