@@ -9,7 +9,7 @@ import { BACK_WALKTHROUGH_URL } from './walkthrough';
  */
 export type TemplateKey =
   | 'report' | 'report_no_answers' | 'report_no_answers_erik' | 'toolkit' | 'refresh_active'
-  | 'refresh_monthly' | 'retired_link_buyer' | 'retired_link_erik' | 'order_no_email_erik' | 'keystones' | 'keystones_paid' | 'keystones_cap_erik';
+  | 'refresh_monthly' | 'retired_link_buyer' | 'retired_link_erik' | 'order_no_email_erik' | 'keystones' | 'keystones_paid' | 'keystones_cap_erik' | 'revanew';
 
 interface Def {
   name: string;
@@ -126,6 +126,14 @@ export const TEMPLATES: Record<TemplateKey, Def> = {
       `Intro link status: ${v.RESULT}`,
     ]),
   },
+  revanew: {
+    name: 'TBTX order: RevAnew pack ready', subject: 'Your RevAnew pack is built', vars: ['DOWNLOAD_URL'], plain: true,
+    render: (v) => simpleMail('Your RevAnew pack is built', [
+      'Your RevAnew pack is built. Ten pieces from your video, ready to read, edit and sell.',
+      `Download it here: ${v.DOWNLOAD_URL}`,
+      'The link works for 7 days. Reply to this email if it stops working.',
+    ], { label: 'Download your RevAnew pack', url: v.DOWNLOAD_URL }),
+  },
 };
 
 /** Published Resend template ids (created 2026-10-23). */
@@ -143,6 +151,7 @@ export const TEMPLATE_IDS: Record<TemplateKey, string> = {
   keystones: '',
   keystones_paid: '',
   keystones_cap_erik: '',
+  revanew: '',
 };
 
 const escHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

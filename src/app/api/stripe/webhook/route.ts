@@ -1,16 +1,19 @@
 import { NextResponse } from 'next/server';
+import { promises as fs } from 'node:fs';
+import path from 'node:path';
 import { REVIEW_URL } from '../../../../lib/links';
 import { decodeProof } from '../../../../lib/proof-code';
 import { buildReport } from '../../../../lib/report';
 import { ERIK, PUBLIC_BASE, addEntry, findEntry, sendMail, verifyStripe, type Mail } from '../../../../lib/fulfil';
 import { templated, type TemplateKey } from '../../../../lib/mail-templates';
 import { FULL_LINK, INTRO_LINK, LEGACY_FULL_LINK, LEGACY_INTRO_LINK, SUBTOTAL, closeIntroIfCapped } from '../../../../lib/keystones-server';
+import { DATA_DIR } from '../../../../lib/fulfil';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 /** Live Stripe Payment Links and prices for the four paid offers. */
-const LINKS: Record<string, 'report' | 'toolkit' | 'refresh' | 'retired' | 'keystones'> = {
+const LINKS: Record<string, 'report' | 'toolkit' | 'refresh' | 'retired' | 'keystones' | 'revanew'> = {
   plink_1UThXdCMxQwcbhDndm8NLuU2: 'report',
   plink_1UThXfCMxQwcbhDnT4aqhmyA: 'toolkit',
   plink_1UThXhCMxQwcbhDnN7aXSTIH: 'refresh',
@@ -19,6 +22,7 @@ const LINKS: Record<string, 'report' | 'toolkit' | 'refresh' | 'retired' | 'keys
   [FULL_LINK]: 'keystones',
   [LEGACY_INTRO_LINK]: 'keystones',
   [LEGACY_FULL_LINK]: 'keystones',
+  ...(process.env.REVANEW_PAYMENT_LINK ? { [process.env.REVANEW_PAYMENT_LINK]: 'revanew' } : {}),
 };
 const REFRESH_PRICE = 'price_1UThXWCMxQwcbhDnF4MLaeOL';
 const RETAKE = `${PUBLIC_BASE}/`;
@@ -84,6 +88,33 @@ export async function POST(req: Request) {
       const key = `cs:${obj.id}`;
       if (await findEntry(key)) return NextResponse.json({ ok: true, duplicate: true });
       const email = obj.customer_details?.email || obj.customer_email;
+      if (kind === 'revanew') {
+        const inputUrl = String(obj.metadata?.video_url ?? obj.metadata?.transcript ?? '');
+        const transcript = String(obj.metadata?.transcript ?? '');
+        const email = obj.customer_details?.email || obj.customer_email;
+        if (!email) {
+          await deliver(key, 'revanew', ERIK, [tm(ERIK, key, 'order_no_email_erik', { OFFER: 'revanew', SESSION_ID: String(obj.id) })], 'no-email');
+          return NextResponse.json({ ok: true, note: 'no email' });
+        }
+        if (!inputUrl && !transcript) {
+          await deliver(key, 'revanew', ERIK, [tm(ERIK, key, 'order_no_email_erik', { OFFER: 'revanew', SESSION_ID: String(obj.id) })], 'no-input');
+          return NextResponse.json({ ok: true, note: 'no input' });
+        }
+        const jobId = `revanew_${obj.id}`;
+        if (await findEntry(`job:${jobId}`)) return NextResponse.json({ ok: true, duplicate: true });
+        await addEntry({ key: `job:${jobId}`, kind: 'revanew', email: String(email), status: 'queued', at: new Date().toISOString(), detail: `url=${inputUrl ? 'url' : 'transcript'} len=${inputUrl ? inputUrl.length : transcript.length}` });
+        // enqueue for the VPS worker
+        const qPath = path.join(DATA_DIR, 'revanew-jobs.json');
+        let q: { jobs: any[] } = { jobs: [] };
+        try { q = JSON.parse(await fs.readFile(qPath, 'utf8')); } catch {}
+        if (!q.jobs.some((j) => j.id === jobId)) {
+          q.jobs.push({ id: jobId, email: String(email), url: inputUrl, transcript_file: "", creator_name: 'erik h bush', price: String(obj.metadata?.price || '$27'), status: 'pending', created_at: new Date().toISOString() });
+          const tmp = `${qPath}.tmp`;
+          await fs.writeFile(tmp, JSON.stringify(q, null, 1));
+          await fs.rename(tmp, qPath);
+        }
+        return NextResponse.json({ ok: true, kind, queued: true });
+      }
       if (kind === 'keystones') {
         // This entry unlocks the build. A short email carries the intake link so a closed tab doesn't lose the purchase; the pack itself is emailed when it's built.
         const priceOk = obj.currency === 'usd' && Number(obj.amount_subtotal) === SUBTOTAL[String(obj.payment_link)];
