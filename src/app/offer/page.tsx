@@ -109,7 +109,7 @@ export default function OfferPage() {
             Talk through the pattern
           </a>
           <Link className="button ghost" href="/visualizer?desk=ACC">
-            See the account sample
+            See the sample
           </Link>
         </div>
       </section>

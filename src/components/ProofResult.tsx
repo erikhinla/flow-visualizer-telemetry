@@ -99,7 +99,7 @@ const PHASE_TRUTH: Record<ProfileId, string> = {
 /** What the next phase looks like, so there is something to reach for. */
 const NEXT_LOOKS: Record<ProfileId, string> = {
   FRAGMENTED: 'Next: AI-Ready. Briefs, approvals and feedback in one place.',
-  STALLED: 'Next: AI-Integrated. Work moves across the team without chasing.',
+  STALLED: 'Next: AI-Integrated. The team carries work without chasing.',
   SCALING: 'Next: Agentic. Agents carry the work. People make the calls.',
   COMPOUNDING: 'Next: stay Agentic as the team grows.',
 };
