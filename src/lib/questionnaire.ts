@@ -155,8 +155,8 @@ export const ARCHETYPE_LABEL: Record<ArchetypeId, string> = {
 
 export const PROFILE_COPY: Record<ProfileId, string> = {
   FRAGMENTED: "Briefs, approvals and feedback live in people's heads and inboxes. When someone's out, the work waits.",
-  STALLED: 'Work leaves Account fine, then waits: on Creative, on approval, on the client. Launch dates slip in the gaps.',
-  SCALING: 'Jobs get done, but versions get remade and re-checked on the way from Creative to Production.',
+  STALLED: 'Work starts fine, then waits inside the team: on approval, on the client. Launch dates slip in the gaps.',
+  SCALING: 'Jobs get done, but versions get remade and re-checked on the way across the team.',
   COMPOUNDING: 'Briefs, files and approvals are in one place, so the next job starts from the last one.',
 };
 

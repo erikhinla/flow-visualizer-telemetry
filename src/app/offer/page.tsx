@@ -91,8 +91,8 @@ export default function OfferPage() {
           </li>
           <li>
             <strong>The conversation</strong>
-            The session above. Account, creative, production, public relations, or media are
-            the five I will book first.
+            The session above. Any team that hands work between functions is who I book
+            first.
           </li>
           <li>
             <strong>Install</strong>
