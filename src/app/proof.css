@@ -3012,3 +3012,15 @@ body:has(.app-main) {
 .px .px-res-navbtn.is-book:hover { background: #b0177f !important; border-color: #b0177f !important; color: #fff !important; }
 .px .px-res-navbtn.is-book:focus-visible { outline: 2px solid #f3f2ee; outline-offset: 3px; }
 .px .px-ns-review-note { margin: 0; font: 400 .9rem/1.5 var(--mono); color: rgba(11,11,12,.62); max-width: 42ch; }
+
+/* ===== Screen-4 messaging hierarchy (Erik ask, 2026-12-30) =====
+   Read order: question (mirror) -> answer (promise) -> price fact -> reassurance -> quiet exit -> ONE action.
+   Ladder: size 2.2 / 1.15 / 1.05 / .95 / .82 rem; transparency 100 / 72 / 58 / 50%;
+   one 700-weight line per cluster; no container border competing with the action; magenta is the action's only color. */
+.px .px-res-steps .px-ns-review { border: none; background: none; padding: 0; gap: .3rem; }
+.px .px-res-steps .px-oc-head { margin-bottom: clamp(.4rem, 1.2vh, .9rem); }
+.px .px-res-steps .px-ns-review { margin-top: clamp(.2rem, 1vh, .6rem); }
+.px .px-ns-review-line { font-size: clamp(1.05rem, 1.35vw, 1.25rem); line-height: 1.35; font-weight: 700; color: #0B0B0C; }
+.px .px-ns-review-note { font-size: .95rem; color: rgba(11,11,12,.58); line-height: 1.5; }
+.px .px-oc-details { font-size: .82rem; color: rgba(11,11,12,.5); margin-top: clamp(.6rem, 1.6vh, 1.1rem); }
+.px .px-oc-details p { font-size: .82rem; line-height: 1.55; }
