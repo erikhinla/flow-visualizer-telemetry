@@ -15,7 +15,8 @@ set -uo pipefail
 REPO=/root/flow-visualizer-telemetry
 LOG=/root/deploy-proof.log
 STATE=/root/.proof-deploy-attempted
-BOOKING=https://calendar.app.google/ZwcGeFdXqTq58dLR6
+BOOKING=$(grep -m1 "^PROOF_BOOKING_URL=" "$REPO/.env" 2>/dev/null | cut -d= -f2-)
+BOOKING=${BOOKING:-https://buy.stripe.com/8x29ASfUzdMW0Px7JUc3m08}
 MODE="${1:-}"
 
 cd "$REPO" || { echo "no repo at $REPO"; exit 1; }
