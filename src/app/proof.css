@@ -3043,3 +3043,4 @@ body:has(.app-main) {
 .px .px-res-screen.px-rx > .px-res-h { margin-top: 0 !important; }
 .px .px-res-screen.px-rx .px-rx-list { flex: 1 1 auto; justify-content: space-evenly; }
 .px .px-res-screen.px-pat { gap: clamp(.4rem, 1.4vh, .9rem); }
+.px .px-res-screen.px-pat { gap: clamp(.35rem, 1.2vh, .8rem); padding-bottom: 0; }
