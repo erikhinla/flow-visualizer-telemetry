@@ -212,8 +212,8 @@ function NextSteps() {
         <p className="px-res-sub px-oc-sub px-ns-sub">We go through the answers. I show you where to start.</p>
       </div>
       <section className="px-ns-review" aria-label="PROOF Review">
-        <p className="px-ns-review-line">PROOF Review · $127 · 45 min, card at booking.</p>
-        <p className="px-ns-review-note">I hold the time on the calendar. Payment happens on the booking page.</p>
+        <p className="px-ns-review-line">PROOF Review · $127 · 45 minutes.</p>
+        <p className="px-ns-review-note">You pick a time. Payment comes after.</p>
       </section>
       <details className="px-res-how px-ns-other">
         <summary>Not ready for a call?</summary>
