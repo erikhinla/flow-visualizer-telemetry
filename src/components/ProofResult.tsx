@@ -401,7 +401,7 @@ export function Result({ audienceId, score, code, restart }: { audienceId: Audie
         ) : step < last ? (
           <button type="button" className="px-res-navbtn is-next" onClick={goNext}>Next<span className="px-res-next-name">: {screens[step + 1]}</span> →</button>
         ) : (
-          <a className="px-res-navbtn is-next is-book" href={REVIEW_URL} target="_blank" rel="noopener" onClick={() => trackClick('review_click')}>Book a PROOF Review <span aria-hidden="true">→</span></a>
+          <a className="px-res-navbtn is-next is-book" href={REVIEW_URL} target="_blank" rel="noopener" onClick={() => trackClick('review_click')}><span className="px-book-key">Book</span><span className="px-book-cta">PROOF Review <span aria-hidden="true">→</span></span></a>
         )}
       </nav>
 

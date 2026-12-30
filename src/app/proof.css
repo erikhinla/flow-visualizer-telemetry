@@ -3007,7 +3007,7 @@ body:has(.app-main) {
 }
 
 /* Booking takes the Next seat on the last results screen (Erik go, 2026-12-30). */
-.px .px-res-navbtn.is-book { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; text-decoration: none; }
+.px .px-res-navbtn.is-book { display: flex; align-items: center; gap: 1rem; text-decoration: none; padding-left: 1rem; padding-right: 1rem; }
 .px .px-res-steps .px-res-nav .px-res-navbtn.is-book, .px .px-res-navbtn.is-book.is-next { background: #d01e98 !important; border-color: #d01e98 !important; color: #fff !important; }
 .px .px-res-navbtn.is-book:hover { background: #b0177f !important; border-color: #b0177f !important; color: #fff !important; }
 .px .px-res-navbtn.is-book:focus-visible { outline: 2px solid #f3f2ee; outline-offset: 3px; }
@@ -3024,3 +3024,6 @@ body:has(.app-main) {
 .px .px-ns-review-note { font-size: .95rem; color: rgba(11,11,12,.58); line-height: 1.5; }
 .px .px-oc-details { font-size: .82rem; color: rgba(11,11,12,.5); margin-top: clamp(.6rem, 1.6vh, 1.1rem); }
 .px .px-oc-details p { font-size: .82rem; line-height: 1.55; }
+/* BOOK key sits large and centered in the space between the button's left edge and PROOF REVIEW. */
+.px .px-book-key { flex: 1 1 auto; text-align: center; font-family: var(--display); font-weight: 800; font-size: 1.5em; line-height: 1; letter-spacing: -.01em; }
+.px .px-book-cta { flex: 0 0 auto; white-space: nowrap; display: inline-flex; align-items: center; gap: .35rem; }
