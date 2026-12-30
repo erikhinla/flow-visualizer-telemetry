@@ -3039,3 +3039,7 @@ body:has(.app-main) {
 /* Phase chips on mobile: one line each, no hyphen-stack. */
 @media (max-width: 900px) { .px .px-phases li { white-space: nowrap; letter-spacing: 0; font-size: .58rem; } }
 .px .px-res-steps .px-res-screen { padding-top: clamp(.75rem, 3vh, 2rem); }
+/* Screen 3 final rhythm: kill the UA headline drop, let the list own the column. */
+.px .px-res-screen.px-rx > .px-res-h { margin-top: 0 !important; }
+.px .px-res-screen.px-rx .px-rx-list { flex: 1 1 auto; justify-content: space-evenly; }
+.px .px-res-screen.px-pat { gap: clamp(.4rem, 1.4vh, .9rem); }
