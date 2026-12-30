@@ -3032,6 +3032,6 @@ body:has(.app-main) {
    band; quiet disclosures anchor directly above the nav bar. Later rules win. */
 .px .px-res-steps .px-res-screen { justify-content: space-between; padding-top: clamp(.75rem, 3.5vh, 2.5rem); padding-bottom: clamp(.5rem, 2vh, 1.25rem); }
 .px .px-res-screen > .px-est, .px .px-res-screen > .px-ns { flex: 1 1 auto; display: flex; flex-direction: column; }
-.px .px-est > details:last-of-type, .px .px-ns .px-oc-details { margin-top: auto; }
+.px .px-est > details:last-of-type, .px .px-ns .px-ns-other { margin-top: auto; }
 /* Phase chips on mobile: one line each, no hyphen-stack. */
 @media (max-width: 900px) { .px .px-phases li { white-space: nowrap; letter-spacing: 0; font-size: .58rem; } }
