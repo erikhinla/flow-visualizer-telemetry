@@ -3044,3 +3044,7 @@ body:has(.app-main) {
 .px .px-res-screen.px-rx .px-rx-list { flex: 1 1 auto; justify-content: space-evenly; }
 .px .px-res-screen.px-pat { gap: clamp(.4rem, 1.4vh, .9rem); }
 .px .px-res-screen.px-pat { gap: clamp(.35rem, 1.2vh, .8rem); padding-bottom: 0; }
+/* Zone distribution: three read zones per screen instead of one void (Erik 2026-12-30). */
+.px .px-res-screen > .px-ns { justify-content: space-between; gap: 1.5rem; }
+.px .px-res-screen > .px-ns .px-ns-other { margin-top: 0; }
+.px .px-res-screen.px-rx .px-rx-list { justify-content: space-between; gap: 1.2rem; }
