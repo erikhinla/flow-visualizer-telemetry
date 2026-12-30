@@ -2360,6 +2360,9 @@ body:has(.app-main) {
 .px .px-rx .px-res-h { font-size: clamp(1.9rem, 4.2vw, 3.2rem); line-height: 1.02; }
 @media (max-width: 900px) { .px .px-rx .px-res-h { font-size: clamp(1.75rem, 8.4vw, 2.6rem); } }
 .px .px-res-steps .px-res-screen.px-rx { justify-content: safe center; }
+/* Screen 3 (Erik 2026-12-30): fill the column by opening the list rhythm, not by floating centered. */
+.px .px-res-steps .px-res-screen.px-rx { justify-content: flex-start; }
+.px .px-rx .px-rx-list { display: flex; flex-direction: column; gap: clamp(1rem, 3.8vh, 3.4rem); }
 
 /* round19: keep each FACT link whole */
 .px-rx-fact a { white-space: nowrap; }
@@ -3035,3 +3038,4 @@ body:has(.app-main) {
 .px .px-est > details:last-of-type, .px .px-ns .px-ns-other { margin-top: auto; }
 /* Phase chips on mobile: one line each, no hyphen-stack. */
 @media (max-width: 900px) { .px .px-phases li { white-space: nowrap; letter-spacing: 0; font-size: .58rem; } }
+.px .px-res-steps .px-res-screen { padding-top: clamp(.75rem, 3vh, 2rem); }
