@@ -3061,8 +3061,8 @@ body:has(.app-main) {
 .px .px-ns-review-line { font-size: clamp(1.15rem, 1.6vw, 1.5rem); }
 /* Mobile screen 4: distribute air evenly (no top/bottom holes) and keep the price line whole. */
 @media (max-width: 900px) {
-  .px .px-res-screen > .px-ns { justify-content: flex-start; gap: 0; }
-  .px .px-ns .px-ns-review { margin-top: clamp(3.5rem, 16vh, 8rem); }
-  .px .px-ns .px-ns-other { margin-top: clamp(2rem, 8vh, 4rem); padding-bottom: 0; }
+  .px .px-res-screen > .px-ns { justify-content: space-between; gap: 0; }
+  .px .px-ns .px-ns-review { margin-top: 0; }
+  .px .px-ns .px-ns-other { margin-top: 0; padding-bottom: 0; }
   .px .px-ns-review-line { font-size: clamp(.92rem, 4vw, 1.15rem); white-space: nowrap; }
 }
