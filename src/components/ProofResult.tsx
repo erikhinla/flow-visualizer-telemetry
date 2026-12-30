@@ -208,7 +208,7 @@ function NextSteps() {
   return (
     <div className="px-ns">
       <div className="px-oc-head">
-        <h2 className="px-res-h px-oc-h px-ns-h" tabIndex={-1}>Want help with this?</h2>
+        <h2 className="px-res-h px-oc-h px-ns-h" tabIndex={-1}>Want help getting work unstuck?</h2>
         <p className="px-res-sub px-oc-sub px-ns-sub">We go through the answers. I show you where to start.</p>
       </div>
       <section className="px-ns-review" aria-label="PROOF Review">
