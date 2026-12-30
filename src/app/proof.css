@@ -3005,3 +3005,10 @@ body:has(.app-main) {
   .px .px-foot { gap: 12px; }
   .px .px-foot-line { flex: 1 1 auto; min-width: 0; white-space: normal !important; font-size: .68rem !important; line-height: 1.35; }
 }
+
+/* Booking takes the Next seat on the last results screen (Erik go, 2026-12-30). */
+.px .px-res-navbtn.is-book { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; text-decoration: none; }
+.px .px-res-steps .px-res-nav .px-res-navbtn.is-book, .px .px-res-navbtn.is-book.is-next { background: #d01e98 !important; border-color: #d01e98 !important; color: #fff !important; }
+.px .px-res-navbtn.is-book:hover { background: #b0177f !important; border-color: #b0177f !important; color: #fff !important; }
+.px .px-res-navbtn.is-book:focus-visible { outline: 2px solid #f3f2ee; outline-offset: 3px; }
+.px .px-ns-review-note { margin: 0; font: 400 .9rem/1.5 var(--mono); color: rgba(11,11,12,.62); max-width: 42ch; }

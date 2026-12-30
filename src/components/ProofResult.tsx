@@ -108,8 +108,6 @@ const levelOf = (id: ProfileId) => LEVELS.find((l) => l.id === id)!;
 
 /** Phone results order: pattern and where it stalls, then what it costs, then the detail. */
 const PHONE_SCREENS = ['Result', 'Cost', 'Start here', 'Help'] as const;
-/** Screens that carry their own Review card. Every other screen shows the Review strip above the nav. */
-const OWN_CTA: readonly string[] = ['Help'];
 /** Example inputs for the cost screen until the visitor types their own. */
 const COST_DEFAULTS = { team: 6, salary: 90000, hours: 5 } as const;
 const CORE_LINE = "AI creates faster than human-speed handoffs. Context can't keep up.";
@@ -214,10 +212,8 @@ function NextSteps() {
         <p className="px-res-sub px-oc-sub px-ns-sub">We go through the answers. I show you where to start.</p>
       </div>
       <section className="px-ns-review" aria-label="PROOF Review">
-        <p className="px-ns-review-line">PROOF Review · $127</p>
-        <div className="px-ns-cta">
-          <a className="px-oc-btn is-fill px-ns-btn" href={REVIEW_URL} target="_blank" rel="noopener" onClick={() => trackClick('review_click')}>Book a PROOF Review <span aria-hidden="true">→</span></a>
-        </div>
+        <p className="px-ns-review-line">PROOF Review · $127 · 45 min, card at booking.</p>
+        <p className="px-ns-review-note">I hold the time on the calendar. Payment happens on the booking page.</p>
       </section>
       <details className="px-res-how px-ns-other">
         <summary>Not ready for a call?</summary>
@@ -395,10 +391,6 @@ export function Result({ audienceId, score, code, restart }: { audienceId: Audie
         ) : null}
       </div>
 
-      {OWN_CTA.includes(current) ? null : (
-        <p className="px-res-cta px-res-cta--quiet"><a className="px-res-quiet" href={REVIEW_URL} target="_blank" rel="noopener" onClick={() => trackClick('review_click_quiet')}>PROOF Review · $127 <span aria-hidden="true">→</span></a></p>
-      )}
-
       <nav className="px-res-nav" aria-label="Result screens">
         <button type="button" className="px-res-navbtn" onClick={goBack} disabled={step === 0 && shown === 0}>← Back</button>
         <span className="px-res-count">
@@ -408,7 +400,9 @@ export function Result({ audienceId, score, code, restart }: { audienceId: Audie
           <button type="button" className="px-res-navbtn is-next" onClick={goNext}>Next →</button>
         ) : step < last ? (
           <button type="button" className="px-res-navbtn is-next" onClick={goNext}>Next<span className="px-res-next-name">: {screens[step + 1]}</span> →</button>
-        ) : null}
+        ) : (
+          <a className="px-res-navbtn is-next is-book" href={REVIEW_URL} target="_blank" rel="noopener" onClick={() => trackClick('review_click')}>Book a PROOF Review <span aria-hidden="true">→</span></a>
+        )}
       </nav>
 
     </section>
