@@ -3059,3 +3059,10 @@ body:has(.app-main) {
 .px .px-res-steps .px-ns-h { font-size: min(6.2cqi, 4.8rem, 11vh) !important; }
 .px .px-res-steps .px-oc-head .px-oc-sub { font-size: clamp(1.15rem, 1.8vw, 1.55rem) !important; line-height: 1.35; }
 .px .px-ns-review-line { font-size: clamp(1.15rem, 1.6vw, 1.5rem); }
+/* Mobile screen 4: distribute air evenly (no top/bottom holes) and keep the price line whole. */
+@media (max-width: 900px) {
+  .px .px-res-screen > .px-ns { justify-content: space-evenly; }
+  .px .px-ns .px-ns-review { margin-top: 0; }
+  .px .px-ns .px-ns-other { margin-top: 0; }
+  .px .px-ns-review-line { font-size: clamp(.98rem, 4.3vw, 1.2rem); }
+}
