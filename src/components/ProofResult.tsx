@@ -369,8 +369,8 @@ export function Result({ audienceId, score, code, restart }: { audienceId: Audie
 
         {current === 'Start here' ? (
           <div className="px-res-screen px-rx">
-            <h2 className="px-res-h" tabIndex={-1}>Start here</h2>
-            <p className="px-res-sub">From the answers. Tap one to see what changes.</p>
+            <h2 className="px-res-h" tabIndex={-1}>Know what to fix first.</h2>
+            <p className="px-res-sub">Tap the line that sounds like your week. You see what changes once it's handled. Next: 45 minutes on your result settles the first step.</p>
             <ol className="px-rx-list px-start-list">
               {rxPick.map((a) => (
                 <li key={a.q} className="px-rx-item">
