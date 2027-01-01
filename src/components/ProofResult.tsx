@@ -217,7 +217,7 @@ function NextSteps() {
       </section>
       <details className="px-res-how px-ns-other">
         <summary>Not ready for a call?</summary>
-        <p className="px-ns-more">Running a team? FACT measures this in real work. <a className="px-ns-link" href={FACT_URL} onClick={() => trackClick('fact_click')}>See FACT</a></p>
+        <p className="px-ns-more">Running a team? FACT measures this in live work. <a className="px-ns-link" href={FACT_URL} onClick={() => trackClick('fact_click')}>See FACT</a></p>
         <p className="px-ns-more">Doing it on your own? BACK is the plan you run yourself. $74 for the first 50, then $347. <a className="px-ns-link px-ns-link--quiet" href="https://transformby10x.com/back/" onClick={() => trackClick('back_click')}>See BACK</a></p>
       </details>
     </div>
@@ -449,7 +449,7 @@ function Estimate({ phone = false }: { phone?: boolean }) {
         )}
       </div>
       <details className="px-res-how px-est-own" open={own}>
-        <summary>{own ? 'Team numbers' : 'Use real numbers'}</summary>
+        <summary>{own ? 'Team numbers' : 'Use live numbers'}</summary>
         <div className="px-est-fields">
           {field('People on the team', team, setTeam, 'e.g. 6', 'people')}
           {field('Average salary', salary, setSalary, 'e.g. 90000', '$')}
@@ -460,7 +460,7 @@ function Estimate({ phone = false }: { phone?: boolean }) {
         <details className="px-res-how">
           <summary>Show the math</summary>
           <p className="px-est-plain">{num(h)} hours × {num(t)} people × {usd2.format(e.hourly)} an hour × {WEEKS_PER_YEAR} weeks = {usd0.format(e.annual)} a year. Time already paid for.</p>
-          <p className="px-est-plain"><a href={FACT_URL}>FACT measures this in real work.</a></p>
+          <p className="px-est-plain"><a href={FACT_URL}>FACT measures this in live work.</a></p>
         </details>
       ) : null}
     </section>

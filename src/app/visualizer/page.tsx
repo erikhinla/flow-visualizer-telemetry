@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Dept model · PROOF',
   description:
-    "A sample team model. Real counts replace the sample. A blank stays unknown, and PROOF won't invent a result.",
+    "A sample team model. Live counts replace the sample. A blank stays unknown, and PROOF won't invent a result.",
 };
 
 export default function VisualizerPage() {

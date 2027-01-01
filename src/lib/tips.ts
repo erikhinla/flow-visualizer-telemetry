@@ -23,8 +23,8 @@ export const TIP_SCORING = 'Each answer scores 0, 1 or 2 and every question weig
 export const TIP_REPAIR_COST = 'The paid time spent finding, checking or rebuilding work that arrived without what it needed. It prices hours already spent, not money saved.';
 export const TIP_HOURLY = 'What one paid hour costs: salary divided by 2,080 working hours a year. It turns repair time into a dollar figure.';
 export const TIP_ANNUAL = 'Hourly cost times repair hours times team size times 52 weeks. It shows what carrying context by hand costs over a year.';
-export const TIP_THREE_OF_NINE = 'PROOF runs 01 Map score and 08 + 09 Context Repair Cost from 15 answers. The other 6 need your real work, which FACT measures.';
-export const TIP_FACT_ALL_NINE = 'FACT reads real handoffs in current work and runs all 9 measurements, not the 3 PROOF can run from answers. It ends with what stalls, what it costs, what to change first, and your BACK pack written from all nine.';
+export const TIP_THREE_OF_NINE = 'PROOF runs 01 Map score and 08 + 09 Context Repair Cost from fifteen questions. The other 6 need live work, which FACT measures.';
+export const TIP_FACT_ALL_NINE = 'FACT reads live handoffs in current work and runs all 9 measurements, not the 3 PROOF can run from answers. It ends with what stalls, what it costs, what to change first, and your BACK pack written from all nine.';
 export const TIP_STAGE = 'Where your team loses time first, based on your lowest answers. PROOF names a stage of work, never a team or person.';
 
 /** The 9 measurements, one line each, for the FACT card back. */
@@ -32,7 +32,7 @@ export const NINE: ReadonlyArray<readonly [string, string, string]> = [
   ['01', 'Map score', 'Which of the 4 patterns the business runs on.'],
   ['02', 'Stage score', 'Each stage of work scored. Shows where work waits longest.'],
   ['03', 'Context-gap rate', 'Share of handoffs that arrive missing something required.'],
-  ['04', 'Repair hours', 'Hours spent repairing handoffs, timed on real work.'],
+  ['04', 'Repair hours', 'Hours spent repairing handoffs, timed on live work.'],
   ['05', 'Capacity pressure', 'Hours the work requires against hours the team has.'],
   ['06', 'Capacity gap', 'Required hours that do not fit in the week.'],
   ['07', 'Backlog', 'Work in, work done and work dropped over time.'],

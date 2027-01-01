@@ -47,7 +47,7 @@ export function TraceBoard({
         <h2 id="trace-title">Status, next step, owner and deadline for every project in {department.name}</h2>
         <p className={`state-line is-${state}`}>{line}</p>
         {evidenceKind === 'simulated' ? (
-          <p className="note">Sample numbers, not a real agency.</p>
+          <p className="note">Sample numbers, not client data.</p>
         ) : null}
       </div>
       <div className="foundation">

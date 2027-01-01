@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Talk through the pattern · PROOF',
   description:
-    'One function, its last week of work, and a record. Real counts. A yes or a no on the change. No client result is published yet.',
+    'One function, its last week of work, and a record. Live counts. A yes or a no on the change. No client result is published yet.',
 };
 
 const HUNTS = [
@@ -52,7 +52,7 @@ export default function OfferPage() {
             <span>Bring</span>
             <strong>Four numbers</strong>
             How many items moved. How many had no current file, no named approver, or no written
-            decision. Minutes to reconstruct one. Hours that function actually had.
+            decision. Minutes to reconstruct one. Hours that function had.
           </li>
           <li>
             <span>Leave with</span>

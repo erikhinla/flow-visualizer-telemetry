@@ -41,7 +41,7 @@ export const AGENCY_BALANCE: Record<DepartmentId, AgencyBalance> = {
   },
   CRT: {
     returnsTo: 'Hours go back to the creative work.',
-    keeps: 'Direction, criteria, and a real review of the piece stay.',
+    keeps: 'Direction, criteria, and a review of the piece stay.',
     protects: 'Rounds that only reconstruct the ask can fall. Thoughtful revision stays.',
   },
   PR: {

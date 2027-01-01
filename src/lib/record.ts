@@ -95,7 +95,7 @@ export function buildRecord(input: PortableRecordInput) {
       pressureWithOngoing: comparison.pressureWithOngoing,
       assumptions: [
         'Search hours equal the item count × the share still being searched for × the minutes to find one ÷ 60.',
-        'Total hours required equal the real work + the search + other hours.',
+        'Total hours required equal the work itself + the search + other hours.',
         'How full the team is equals total hours required ÷ team hours available.',
         'Waiting uses a single-team approximation. Work is treated as arriving evenly across the team hours.',
         "A variability of 1 is an assumption, not a measurement from timestamps.",

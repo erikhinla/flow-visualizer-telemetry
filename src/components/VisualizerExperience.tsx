@@ -277,7 +277,7 @@ export function VisualizerExperience() {
           />
           <NumberField
             id="necessary"
-            label="Hours that are the real work"
+            label="Hours that are the work itself"
             suffix="h"
             value={session.inputs.necessaryHours}
             onChange={(necessaryHours) => editInputs({ necessaryHours })}
@@ -488,7 +488,7 @@ function EvidenceControl({
             checked={attested}
             onChange={(event) => onAttest(event.target.checked)}
           />
-          I counted these figures on a real project. PROOF won't check them.
+          I counted these figures on past client work. PROOF won't check them.
         </label>
       ) : null}
     </div>

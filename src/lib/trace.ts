@@ -47,7 +47,7 @@ export const STATE_LINE: Record<FactState, string> = {
   fog: 'Work still goes out, but people lose hours looking for files, decisions and owners.',
   friction: 'This team is almost at capacity. Work is starting to wait.',
   seized: "This team is stalled. There's more work than hours to do it.",
-  untraced: 'Add real numbers for this team. Until then, this is a sample.',
+  untraced: 'Add live numbers for this team. Until then, this is a sample.',
 };
 
 /** Hide the seat only when the desk is unknown. Unavailable keeps the seat. */
