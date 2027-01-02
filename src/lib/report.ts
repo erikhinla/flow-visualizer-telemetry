@@ -128,7 +128,7 @@ export function buildReport(audienceId: AudienceId, answers: MapAnswers, retakeU
 
   const pe = (t: string) => `<p style="margin:0 0 10px">${esc(t)}</p>`;
   const vars: ReportVars = {
-    AUDIENCE_LINE: esc(`${audience.label}. All 15 questions answered.`),
+    AUDIENCE_LINE: esc(`${audience.label}. All 15 answers in.`),
     SCORE: `${score.raw} of ${RAW_MAX}`,
     PATTERN: esc(PROFILE_WORD[score.profile]),
     STALL_POINT: esc(stage ?? 'None stood out'),

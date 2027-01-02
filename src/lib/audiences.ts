@@ -47,7 +47,7 @@ const AGENCY: Audience = {
   moment:
     'The client asks where the approval stands. Someone rebuilds the answer from chat threads, email and memory.',
   headQuestion: '',
-  lede: ['AI makes more work, faster. Getting it from brief to launch still runs on people chasing people.', "Answer 15 questions about how work moves at your agency. See where it gets stuck and what it's costing you."],
+  lede: ['AI makes more work, faster. Getting it from brief to launch still runs on people chasing people.', "15 answers on how work moves at your agency. See where it gets stuck and what it's costing you."],
   questions: QUESTIONS.map((question) => noDash(question.text)),
   choices: agencyChoices,
   pressure: PRESSURE_LABEL,
@@ -75,7 +75,7 @@ const CONSULTING: Audience = {
   moment:
     'The client asks which version of the deck is final. Someone rebuilds the answer from three email threads.',
   headQuestion: '',
-  lede: ["AI tools increase output, but context doesn't keep up, so humans fill the gap. Context still gets carried by hand, from engagement kickoff to final deliverable.", 'Fifteen questions show where the work stalls. So no one has to spend hours coordinating context.'],
+  lede: ["AI tools increase output, but context doesn't keep up, so humans fill the gap. Context still gets carried by hand, from engagement kickoff to final deliverable.", '15 answers show where the work stalls. So no one has to spend hours coordinating context.'],
   questions: [
     'Where does client work slow down most often?',
     'How does the team know the next deliverable?',
@@ -169,7 +169,7 @@ const SERVICE: Audience = {
   moment:
     'A customer calls about their quote. Someone digs through texts and the office calendar to find what was promised.',
   headQuestion: '',
-  lede: ["AI tools increase output, but context doesn't keep up, so humans fill the gap. Context still gets carried by hand, from first call to finished job.", 'Fifteen questions show where the work stalls. So no one has to spend hours coordinating context.'],
+  lede: ["AI tools increase output, but context doesn't keep up, so humans fill the gap. Context still gets carried by hand, from first call to finished job.", '15 answers show where the work stalls. So no one has to spend hours coordinating context.'],
   questions: [
     'Where does a customer job slow down most often?',
     'How does the crew know the next job or task?',
